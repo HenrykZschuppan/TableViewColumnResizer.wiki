@@ -24,7 +24,7 @@ The primary way to use the resizer is via the static `install` method:
 `import framework.tableview.TableViewColumnResizer; // Adjust import if necessary`  
 `import javafx.scene.control.TableView;`  
 
-**--- In your initialization code ---  **
+**--- In your initialization code ---  **  
 `TableView<MyDataType> tableView = /* ... your TableView instance ... */;`  
 `// ... configure your TableView and columns ...`  
 
