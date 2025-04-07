@@ -52,9 +52,10 @@ The resizer achieves its goal through a combination of event listening and calcu
     *   `ScrollBar`'s `widthProperty`: Recalculates immediately if the scrollbar's actual width changes.
     *   `TableView`'s `sceneProperty`: Attaches/detaches all listeners to prevent memory leaks when the TableView is added/removed from the UI.
 
-2.  **Scrollbar Detection:** It attempts to find the vertical `ScrollBar` node within the `TableView` skin using `lookupAll`. This happens initially and potentially again if not found immediately.
+2.  **Scrollbar Detection:** It attempts to find the vertical `ScrollBar` node within the `TableView` skin using `lookupAll`.  
+This happens initially and potentially again if not found immediately.
 
-3.  **Available Width Calculation:** The core calculation determines the space available *for columns*:
+3.  **Available Width Calculation:** The core calculation determines the space available *for columns*:  
     `AvailableWidth = TableViewWidth - HorizontalPadding - EffectiveScrollbarWidth`
     *   `HorizontalPadding` includes `Insets` plus the `HORIZONTAL_PADDING_BUFFER` (default `4.0`) constant to compensate for internal spacing.
     *   `EffectiveScrollbarWidth` is determined by checking if the found `ScrollBar` instance is currently `isVisible`. If yes, it prefers the actual `getWidth()`, falls back to `getPrefWidth()`, and finally uses `DEFAULT_SCROLLBAR_WIDTH_FALLBACK` (default `15.0`) if both are invalid.
