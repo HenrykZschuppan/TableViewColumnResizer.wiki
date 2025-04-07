@@ -24,17 +24,17 @@ The primary way to use the resizer is via the static `install` method:
 `import framework.tableview.TableViewColumnResizer; // Adjust import if necessary`  
 `import javafx.scene.control.TableView;`  
 
---- In your initialization code ---  
+**--- In your initialization code ---  **
 `TableView<MyDataType> tableView = /* ... your TableView instance ... */;`  
 `// ... configure your TableView and columns ...`  
 
-Install the automatic resizing behavior  
+- Install the automatic resizing behavior  
 `TableViewColumnResizer.install(tableView);`  
 
-Optionally store the instance if you need access to forceResizeColumns()  
+- Optionally store the instance if you need access to forceResizeColumns()  
 `TableViewColumnResizer<MyDataType> resizerInstance = TableViewColumnResizer.install(tableView);`  
 `if (resizerInstance != null) {`  
-Example: Force a resize after manually adding many items  
+- Example: Force a resize after manually adding many items  
 `Platform.runLater(resizerInstance::forceResizeColumns);`  
 `}`  
 
