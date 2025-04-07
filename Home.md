@@ -25,7 +25,6 @@ The primary way to use the resizer is via the static `install` method:
 `import javafx.scene.control.TableView;`  
 
 --- In your initialization code ---  
-
 `TableView<MyDataType> tableView = /* ... your TableView instance ... */;`  
 `// ... configure your TableView and columns ...`  
 
@@ -33,12 +32,11 @@ Install the automatic resizing behavior
 `TableViewColumnResizer.install(tableView);`  
 
 Optionally store the instance if you need access to forceResizeColumns()  
-
-`// TableViewColumnResizer<MyDataType> resizerInstance = TableViewColumnResizer.install(tableView);`  
-`// if (resizerInstance != null) {`  
-`// Example: Force a resize after manually adding many items`  
-`// Platform.runLater(resizerInstance::forceResizeColumns);`  
-`// }`  
+`TableViewColumnResizer<MyDataType> resizerInstance = TableViewColumnResizer.install(tableView);`  
+`if (resizerInstance != null) {`  
+Example: Force a resize after manually adding many items  
+`Platform.runLater(resizerInstance::forceResizeColumns);`  
+`}`  
 
 
 The resizer manages its listeners automatically based on the TableView's presence in the scene graph.
